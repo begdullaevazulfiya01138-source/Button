@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Панель кнопок</title>
+<style>
+  body {
+    background: #ffffff;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .panel {
+    width: 360px;
+    height: 300px;
+    border: 3px solid red;
+    border-radius: 10px 10px 60px 60px;
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    transition: all 0.6s ease;
+  }
+
+  .panel.collapsed {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    padding: 0;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .panel.collapsed * {
+    display: none;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn {
+    width: 60px;
+    height: 55px;
+    border: 2px solid red;
+    background: transparent;
+    color: red;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .btn:active {
+    background: red;
+    color: rgb(255, 255, 255);
+  }
+
+  .off {
+    width: 90px;
+    height: 90%;
+    border: 2px solid red;
+    border-radius: 0;
+    background: transparent;
+    color: red;
+    font-size: 26px;
+    cursor: pointer;
+
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+  }
+
+  .off:active {
+    background: red;
+    color: black;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="panel" id="panel">
+
+  <div class="column">
+    <button class="btn">1</button>
+    <button class="btn">2</button>
+    <button class="btn">3</button>
+  </div>
+
+  <button class="off" onclick="togglePanel()">OFF</button>
+
+  <div class="column">
+    <button class="btn">4</button>
+    <button class="btn">5</button>
+    <button class="btn">6</button>
+  </div>
+
+</div>
+
+<script>
+  function togglePanel() {
+    document.getElementById("panel").classList.toggle("collapsed");
+  }
+</script>
+
+</body>
+</html>
